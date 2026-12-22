@@ -1,13 +1,13 @@
 <div align="center">
 
 # Meme Sticker Bot
-**Skill AI Agent Pembuat Stiker Meme Indonesia — Perintah `/[jenis].[tema]`**
+**Skill AI Agent Pembuat Stiker Meme Indonesia — Perintah `/[jenis].[deskripsi]`**
 
 ![Python](https://img.shields.io/badge/Python-3.x-2D2D2D?style=flat-square&logo=python&logoColor=white)
 ![Pillow](https://img.shields.io/badge/Render-Pillow-2D2D2D?style=flat-square)
 ![Database](https://img.shields.io/badge/Database-2.824%20Gambar%20Terlabel-E06D32?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Ready%20to%20Use-2D2D2D?style=flat-square)
-![Version](https://img.shields.io/badge/Version-2.1-E06D32?style=flat-square)
+![Version](https://img.shields.io/badge/Version-2.2.2b-E06D32?style=flat-square)
 
 ---
 
@@ -16,7 +16,7 @@
 </div>
 
 > **Premis Skill:**  
-> Panggil skill ini dengan nama **`/meme`**, lalu generate stiker meme Indonesia satu-satu pakai perintah `/[jenis].[tema]` — contoh `/jomok.libur`, `/kampus.wifi`, `/pilihan "nasgor" "mie ayam"`. Databasenya **2.824 gambar terlabel** terbundel di dalam skill, base dipilih sistem **gacha anti-monoton** (acak per kategori, anti-ulang 10 terakhir), teks dirender gaya crop-cropan stiker WA yang burik autentik — bukan rapi ala AI.
+> Panggil skill ini dengan nama **`/meme`**, lalu generate stiker meme Indonesia satu-satu pakai perintah `/[jenis].[deskripsi]` — contoh `/jomok.libur`, `/kampus.wifi`, `/pilihan "nasgor" "mie ayam"`. Bagian deskripsi di belakang titik bebas dan leluasa — boleh situasi, ekspresi, atau kalimat pendek, bukan cuma satu kata, contoh `/jomok.dompet kosong tapi tetap senyum`. Databasenya **2.824 gambar terlabel** terbundel di dalam skill, base dipilih sistem **gacha anti-monoton** (acak per kategori, anti-ulang 10 terakhir), teks dirender gaya crop-cropan stiker WA yang burik autentik — bukan rapi ala AI.
 
 ---
 
@@ -25,7 +25,7 @@
 | Perintah | Aksi |
 | :--- | :--- |
 | <kbd>/meme</kbd> | Tampilkan menu bot & panduan |
-| <kbd>/jomok.libur</kbd> | Stiker jomok tema libur |
+| <kbd>/jomok.libur</kbd> | Stiker jomok deskripsi libur |
 | <kbd>/kampus.wifi</kbd> | Sarkas fasilitas kampus |
 | <kbd>/pilihan "nasgor" "mie ayam"</kbd> | Perbandingan dua pilihan, gak mau vs mana tahan |
 | <kbd>/panel.dompet</kbd> | Meme 2–4 panel ada jalan ceritanya |
@@ -74,6 +74,7 @@ Generate **satu-satu**, dan setelah satu stiker jadi agent selalu menanyakan per
 
 - Teknik crop kalimat/kata/huruf dari stiker lain, tempelan bar, label panah merah, emoji tempel, level burik 0–2.
 - Aturan visual: *too clean/HD = fake* — burik dan crop kasar itu wajib.
+- **Prioritas v2.2.2b:** teks lama tidak boleh tersisa/nimpa dobel — kalau base sudah ada teks dan punchline bakal tabrakan atau sisa teksnya nggak nyambung, meme di-generate ulang pakai edit gambar AI (teks lama diganti teks baru style sama, teks lain yang nggak nyambung dihapus). Teks jomok tetap lurus, jangan melengkung.
 - Visual check wajib dengan kontrak retry maksimal 2x.
 </details>
 
@@ -94,7 +95,7 @@ Generate **satu-satu**, dan setelah satu stiker jadi agent selalu menanyakan per
 2. Copy foldernya ke direktori custom-skills agent kamu, contoh `~/workspace/custom-skills/meme_sticker_bot/`, atau jalankan `./install.sh`.
 3. Pastikan Python 3 + Pillow terpasang (`pip install Pillow`).
 4. Daftarkan di router agent: skill `meme_sticker_bot`, trigger `/meme`.
-5. Ketik `/meme` buat lihat menu, lalu generate pakai `/[jenis].[tema]`.
+5. Ketik `/meme` buat lihat menu, lalu generate pakai `/[jenis].[deskripsi]`.
 
 Detail lengkap di [INSTALL.md](INSTALL.md).
 
@@ -116,9 +117,10 @@ Detail lengkap di [INSTALL.md](INSTALL.md).
 
 - [x] Dataset jomok 454 gambar terlabel + laporan style & teknik crop teks
 - [x] Perluasan 11 kategori, total 2.824 gambar terlabel
-- [x] Sistem perintah `/[jenis].[tema]` + menu bot + generate satu-satu
+- [x] Sistem perintah `/[jenis].[deskripsi]` + menu bot + generate satu-satu
 - [x] Gacha anti-monoton + helper `pick_base.py`
 - [x] Portable pack, database terbundel, tes instalasi fresh
+- [x] v2.2.2b: aturan prioritas anti teks nimpa — generate ulang AI ganti teks, teks jomok lurus jangan melengkung, perintah jadi `/[jenis].[deskripsi]` biar belakang titik lebih leluasa
 - [x] v2.2.1a: teks asli stiker wajib tertutup/terhapus, base bersih diprioritaskan
 - [x] v2.1: teks custom pakai kurung, teks timpaan lebih besar (wrap 2 baris), agent nanya konteks bukan nolak
 
@@ -126,7 +128,7 @@ Detail lengkap di [INSTALL.md](INSTALL.md).
 
 ## Arsitektur & Spesifikasi Teknis
 
-- **Trigger:** `/meme` (menu), `/[jenis].[tema]` (generate)
+- **Trigger:** `/meme` (menu), `/[jenis].[deskripsi]` (generate)
 - **Render:** Python 3 + Pillow (`scripts/make_sticker.py`)
 - **Gacha:** `scripts/pick_base.py` + state anti-ulang `/tmp/meme_sticker_history.json`
 - **Database:** 2.824 gambar JPEG maks 640px + `metadata.csv` (genre, karakter, gaya teks/desain, fungsi humor, teknik teks, transkrip, catatan humor, sumber)

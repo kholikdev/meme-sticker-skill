@@ -1,11 +1,11 @@
 ---
 name: meme_sticker_bot
-description: "Trigger name /meme. Generate meme stickers using /[jenis].[tema] commands or natural-language sticker requests across 14 Indonesian meme genres (jomok, absurd, brainrot, hewan, moai, wojak, chad, anime, template, pantun, bapak, kampus, panel, pilihan) backed by a bundled 2,824-image database. Also displays the bot menu on request. Use whenever a user invokes /jenis.tema, asks for an Indonesian shitpost/reaction/meme sticker, or asks for the sticker bot menu."
+description: "Trigger name /meme. Generate meme stickers using /[jenis].[deskripsi] commands or natural-language sticker requests across 14 Indonesian meme genres (jomok, absurd, brainrot, hewan, moai, wojak, chad, anime, template, pantun, bapak, kampus, panel, pilihan) backed by a bundled 2,824-image database. Also displays the bot menu on request. Use whenever a user invokes /jenis.deskripsi, asks for an Indonesian shitpost/reaction/meme sticker, or asks for the sticker bot menu."
 ---
 
 # Meme Sticker Bot
 
-Version: 2.1
+Version: 2.2.2b
 
 Portable skill: everything it needs is inside this folder — `database/`
 (2,824 labeled images + `metadata.csv`), `scripts/`, `references/`,
@@ -13,32 +13,63 @@ Portable skill: everything it needs is inside this folder — `database/`
 agent's custom-skills directory and it works. Database images belong to
 their creators; private style reference only, not commercial redistribution.
 
+## PRIORITY rules (locked by Kholik, 2026-12-23, v2.2.2b)
+
+These outrank render convenience, technique rotation, and speed. If a
+lower rule conflicts with one of these, the priority rule wins:
+
+1. **No leftover old text, no double overlay.** If the base already has
+   text where the punchline belongs, or old+new text would overlap or
+   read incoherently, regenerate via AI image edit (text-swap section
+   below): old text replaced by the new punchline in the same style and
+   position, other old text that no longer connects deleted. Never send
+   new text stamped over readable old text.
+2. **Jomok text stays straight.** Mostly straight baseline like the
+   original, letters upright, at most slightly uneven/rough from burik
+   compression. Curved/arched (melengkung) text is wrong for jomok
+   jokes. Curve only if the original base text itself visibly curves.
+3. **Exact text.** Custom text in parentheses and punchline spelling are
+   rendered verbatim; AI results with wrong spelling get one corrected
+   retry, then fall back to a clean base + script render.
+4. **Visual check before sending.** Open every render/AI result first:
+   no leftover old text, text inside frame, face not covered, readable,
+   still burik (too clean/HD = fake).
+5. **Clean bases use the fast path.** `tanpa_teks` bases and fully
+   coverable old text use script render; AI regeneration is reserved
+   for the overlapping/incoherent cases in rule 1. No image-edit tool
+   available = say so and pick a clean base, never a broken overlay.
+
 ## Trigger name: /meme (locked by Kholik)
 
 This skill's call name is **`/meme`** so it never collides with other skills.
 - User types `/meme` (alone or with words like menu/panduan) → show the bot
   menu from `MENU.md` plus how to call commands.
-- User types `/meme.<jenis>.<tema>` or plain `/<jenis>.<tema>` → generate.
+- User types `/meme.<jenis>.<deskripsi>` or plain `/<jenis>.<deskripsi>` → generate.
 - First install / first use in a chat → show `INSTALL.md` summary + the
   rules (template, menu, one-by-one loop, gacha) before generating,
   unless the first message is already a generate command.
 
 ## Command template (locked by Kholik)
 
-`/[jenis stiker].[tema]` — tema is free text, subtema allowed:
+`/[jenis stiker].[deskripsi]` — deskripsi is free text, subdeskripsi allowed:
 `/jomok.libur`, `/jomok.aku.informatika`, `/kampus.fasilitas.wifi`,
 `/absurd.dompet`, `/hewan.kucing.sarkas`.
+Deskripsi (not "tema", renamed by Kholik 2026-12-23) is deliberately
+looser than a topic word: after the dot the user may describe a whole
+situation, expression, scene, or vibe in several words, e.g.
+`/jomok.dompet kosong tapi tetap senyum`, `/kampus.dosen masuk kelas
+tiba-tiba kuis`. Interpret it as the sticker brief, not a keyword.
 Custom text in parentheses = user's own exact words, render them verbatim
 as the punchline, do not rewrite: `/jomok.(udah malam saatnya pesta muwani)`.
-Parentheses work on any jenis, with or without tema before them.
+Parentheses work on any jenis, with or without deskripsi before them.
 Two-text commands use quoted args: `/template.drake "tidur" "ngoding"`,
 `/pilihan "nasgor" "mie ayam"`. Unquoted two words = auto-split.
-One tema only on template/pilihan = invent the relevant pair yourself.
-No tema (`/moai`, `/absurd`) = random relating to context you may use:
+One deskripsi only on template/pilihan = invent the relevant pair yourself.
+No deskripsi (`/moai`, `/absurd`) = random relating to context you may use:
 current time/day, month start/end, exam/holiday season, recent topic.
 Natural language without `/` ("buatin stiker kucing sarkas soal tugas")
 maps to the nearest command; fix typos (`/kmpus.wifi`) kindly, don't refuse.
-Unknown jenis/figure/tema/context: NEVER refuse and never say "tidak bisa"
+Unknown jenis/figure/deskripsi/context: NEVER refuse and never say "tidak bisa"
 or "tidak tahu" when making a sticker. If you don't know the context, ask
 the user to explain it briefly, then generate. If a figure is not in the
 database, say so honestly, offer nearest base or ask for a reference image,
@@ -49,7 +80,7 @@ context is solved by asking, not rejecting.
 ## Menu + one-by-one loop (locked by Kholik)
 
 - User asks menu/panduan or greets without a command → show `MENU.md`.
-- First message is already `/jenis.tema` → generate immediately, add a
+- First message is already `/jenis.deskripsi` → generate immediately, add a
   one-line menu CTA under the sticker. Never make them wait through the menu.
 - Generate **one sticker at a time**. Pack only if explicitly asked:
   max 5 per pack, no-repeat inside the pack, send as one zip + contact sheet.
@@ -88,7 +119,7 @@ to top rows) — use the gacha picker below.
 ## Gacha anti-monoton (locked by Kholik)
 
 1. **Random base via script**, never manual CSV choice:
-   `python3 scripts/pick_base.py --genre <jenis> [--query <tema>] [--seed <acak>]`
+   `python3 scripts/pick_base.py --genre <jenis> [--query <deskripsi>] [--seed <acak>]`
    It filters per the table, excludes the last 10 used bases (state in
    `/tmp/meme_sticker_history.json`, survives compaction), prints JSON.
 2. **Rotate technique** among impact, atas_bawah, bebas, crop_kalimat,
@@ -112,10 +143,43 @@ python3 scripts/make_sticker.py --image <base path> --text "<punchline>" \
 - `--burik`: 0 anime/pantun rapi, 1 default authentic WA, 2 jomok/absurd/brainrot extra.
 - Output: unique timestamped filename under `outputs/`, never overwrite
   (chat UI caches same-name images). Default size 512.
-- Shell safety: tema is free user text — pass args as a list
-  (subprocess) or shlex.quote; truncate tema before rendering.
+- Shell safety: deskripsi is free user text — pass args as a list
+  (subprocess) or shlex.quote; truncate deskripsi before rendering.
 - Emoji may render as tofu □ on headless Linux without color emoji font;
   if the visual check shows a box, re-render without `--emoji`.
+
+## AI text-swap regeneration (PRIORITY, locked by Kholik, 2026-12-23)
+
+Overlaying new text on a base that already has text often looks broken:
+the old text peeks out behind/around the new one. When the picked base
+already carries text and either (a) the old text sits where the new
+punchline belongs, (b) old and new text are similar/overlapping, or
+(c) leftover old text would read incoherently with the new punchline,
+do NOT overlay. Regenerate the meme with image editing instead:
+
+1. Pass the base image to the image-edit/generation tool with an explicit
+   prompt: keep the same figure, pose, composition, and burik low-res WA
+   sticker quality; replace the old text (quote it) with exactly the new
+   punchline in the same style/position (e.g. big white Impact capitals,
+   black outline) AND the same text geometry as the original: jomok
+   sticker text sits on a mostly straight baseline (Kholik, 2026-12-23:
+   curved/arched text is wrong for jomok jokes, too melengkung) — keep
+   it straight like the original, at most slightly uneven/wobbly letters
+   and rough edges for the burik feel, never an arc. Only curve when the
+   original base text itself visibly curves. Delete any other old text that no longer connects
+   (e.g. a top line) and fill that area naturally; no other text.
+2. Example: base "YAUDAH / MAU GMNA LAGI" + punchline "yah gimana lagi"
+   → AI edit removes "YAUDAH", bottom becomes "YAH GIMANA LAGI" in the
+   same Impact style. Never send the double-text overlay version.
+3. Visual-check the AI result: exact spelling of the punchline, no
+   leftover old text, figure/pose unchanged, still burik (not clean HD).
+   Wrong spelling or leftover text = one AI retry with the correction
+   spelled out; still wrong = fall back to a clean base + script render.
+4. Clean bases (`tanpa_teks`) and bases whose old text is fully covered
+   by tempelan_bar/crop/--cover-old still use the fast script render.
+   AI regeneration is for the overlapping/incoherent cases, not default.
+5. If no image-edit tool is available in the environment, say so, then
+   pick a clean base instead of sending a broken overlay.
 
 ## Visual check + retry contract
 
@@ -128,7 +192,9 @@ strips, or use tempelan_bar/crop techniques that cover it. Old text in
 the middle that cannot be covered = pick a new base. Burik/crop kasar is
 authentic; leftover readable old text is a defect.
 Too clean/HD = fake. On failure: retry 1 tighten text/drop emoji/change
-technique; retry 2 new base via pick_base (failed base auto-excluded).
+technique, or AI text-swap regeneration when old text overlaps or reads
+incoherently (see section above); retry 2 new base via pick_base (failed
+base auto-excluded).
 Stop after 2 retries, send best readable render with a short note.
 No image-vision tool available: say so, send render unchecked, ask user.
 
@@ -141,7 +207,7 @@ No image-vision tool available: say so, send render unchecked, ask user.
 Casual tongkrongan Indonesian, incongruity is the joke, never baku.
 
 Example reply: sticker image, then "nih beb, /kampus.wifi hasil gacha
-kali ini" + "lanjut `/kampus.ac`, `/absurd.dompet`, atau tema lain?"
+kali ini" + "lanjut `/kampus.ac`, `/absurd.dompet`, atau deskripsi lain?"
 
 ## Context loading (read only when needed)
 
