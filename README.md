@@ -7,6 +7,7 @@
 ![Pillow](https://img.shields.io/badge/Render-Pillow-2D2D2D?style=flat-square)
 ![Database](https://img.shields.io/badge/Database-2.702%20Gambar%20Terlabel-E06D32?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Ready%20to%20Use-2D2D2D?style=flat-square)
+![Version](https://img.shields.io/badge/Version-2.1-E06D32?style=flat-square)
 
 ---
 
@@ -29,6 +30,7 @@
 | <kbd>/pilihan "nasgor" "mie ayam"</kbd> | Perbandingan dua pilihan, gak mau vs mana tahan |
 | <kbd>/panel.dompet</kbd> | Meme 2–4 panel ada jalan ceritanya |
 | <kbd>/absurd</kbd> | Random, relate momen sekarang |
+| <kbd>/jomok.(udah malam saatnya pesta muwani)</kbd> | Teks sendiri di dalam kurung, dipakai persis jadi punchline |
 | Bahasa biasa | *"buatin stiker kucing sarkas soal tugas"* juga dilayani |
 
 Generate **satu-satu**, dan setelah satu stiker jadi agent selalu menanyakan perintah berikutnya.
@@ -117,8 +119,7 @@ Detail lengkap di [INSTALL.md](INSTALL.md).
 - [x] Sistem perintah `/[jenis].[tema]` + menu bot + generate satu-satu
 - [x] Gacha anti-monoton + helper `pick_base.py`
 - [x] Portable pack, database terbundel, tes instalasi fresh
-- [ ] Kategori gaming, sepak bola/Timnas, emak/ojol/warteg
-- [ ] Figur Si Imut, Ragnamok, Rehan Wangsaff, Kevin (belum ketemu contoh terverifikasi)
+- [x] v2.1: teks custom pakai kurung, teks timpaan lebih besar (wrap 2 baris), agent nanya konteks bukan nolak
 
 ---
 

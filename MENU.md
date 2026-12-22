@@ -42,3 +42,6 @@ Generate satu-satu, habis jadi ditanyain lagi mau perintah apa berikutnya.
 Catatan: perintah dua pilihan pakai tanda kutip, contoh `/pilihan "nasgor" "mie ayam"`.
 Subtema seri juga bisa, contoh `/jomok.aku.informatika` dan `/jomok.info.tahun-baru`.
 Boleh juga request pakai bahasa biasa tanpa `/`, atau minta `pack` maksimal 5 stiker.
+
+Teks sendiri pakai kurung: `/jomok.(udah malam saatnya pesta muwani)` — kata di dalam kurung dipakai persis jadi teks stiker.
+Kalau agent nggak paham konteks tema kamu, dia bakal nanya penjelasannya, bukan nolak.

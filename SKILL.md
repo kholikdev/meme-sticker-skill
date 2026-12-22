@@ -5,6 +5,8 @@ description: "Trigger name /meme. Generate meme stickers using /[jenis].[tema] c
 
 # Meme Sticker Bot
 
+Version: 2.1
+
 Portable skill: everything it needs is inside this folder — `database/`
 (2,702 labeled images + `metadata.csv`), `scripts/`, `references/`,
 `examples/`, `MENU.md`, `INSTALL.md`. Copy the whole folder into any
@@ -26,6 +28,9 @@ This skill's call name is **`/meme`** so it never collides with other skills.
 `/[jenis stiker].[tema]` — tema is free text, subtema allowed:
 `/jomok.libur`, `/jomok.aku.informatika`, `/kampus.fasilitas.wifi`,
 `/absurd.dompet`, `/hewan.kucing.sarkas`.
+Custom text in parentheses = user's own exact words, render them verbatim
+as the punchline, do not rewrite: `/jomok.(udah malam saatnya pesta muwani)`.
+Parentheses work on any jenis, with or without tema before them.
 Two-text commands use quoted args: `/template.drake "tidur" "ngoding"`,
 `/pilihan "nasgor" "mie ayam"`. Unquoted two words = auto-split.
 One tema only on template/pilihan = invent the relevant pair yourself.
@@ -33,9 +38,13 @@ No tema (`/moai`, `/absurd`) = random relating to context you may use:
 current time/day, month start/end, exam/holiday season, recent topic.
 Natural language without `/` ("buatin stiker kucing sarkas soal tugas")
 maps to the nearest command; fix typos (`/kmpus.wifi`) kindly, don't refuse.
-Unknown jenis/figure: never invent lore. Say it is not in the database yet,
-offer nearest genre/base or ask for a reference image. Same for
-`/jomok.kevin` (Ragnamok/Rehan/Kevin = 0 examples; Si Imut = 1).
+Unknown jenis/figure/tema/context: NEVER refuse and never say "tidak bisa"
+or "tidak tahu" when making a sticker. If you don't know the context, ask
+the user to explain it briefly, then generate. If a figure is not in the
+database, say so honestly, offer nearest base or ask for a reference image,
+but keep generating. Same for `/jomok.kevin` (Ragnamok/Rehan/Kevin = 0
+examples; Si Imut = 1). The user stays free to request anything; missing
+context is solved by asking, not rejecting.
 
 ## Menu + one-by-one loop (locked by Kholik)
 

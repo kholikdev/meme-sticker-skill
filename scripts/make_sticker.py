@@ -85,7 +85,7 @@ def main():
             f2 = fit_font(d, t, "condensed", W * 0.94, int(H * 0.16))
             outlined(d, ((W - d.textlength(t, font=f2)) / 2, H * 0.02), t, f2)
     elif a.technique == "bebas":
-        f = fit_font(d, text, "sans", W * 0.8, int(H * 0.09))
+        f = fit_font(d, text, "sans", W * 0.92, int(H * 0.11))
         outlined(d, (W * 0.04, H - f.size * 1.5), text, f, width=max(2, f.size // 10))
     elif a.technique == "crop_kalimat":
         words = text.split()
@@ -131,13 +131,25 @@ def main():
                 x += ww + W * 0.03
             y += lh + 8
     elif a.technique == "tempelan_bar":
-        bar_h = int(H * 0.17)
+        # wrap long text to 2 lines instead of shrinking font tiny (v2.1)
+        words, lines, cur = text.split(), [], ""
+        for wd in words:
+            if cur and len(cur) + 1 + len(wd) > 22 and len(lines) < 1:
+                lines.append(cur); cur = wd
+            else:
+                cur = (cur + " " + wd).strip()
+        lines.append(cur)
+        f = font("sans", int(H * 0.085))
+        while f.size > int(H * 0.055) and max(d.textlength(l, font=f) for l in lines) > W * 0.94:
+            f = font("sans", f.size - 2)
+        bar_h = int(f.size * 1.25 * len(lines) + H * 0.04)
         d.rectangle([0, H - bar_h, W, H], fill="black")
-        f = fit_font(d, text, "sans", W * 0.92, int(bar_h * 0.72))
-        d.text(((W - d.textlength(text, font=f)) / 2, H - bar_h + bar_h * 0.14),
-               text, font=f, fill="white")
+        y = H - bar_h + H * 0.02
+        for l in lines:
+            d.text(((W - d.textlength(l, font=f)) / 2, y), l, font=f, fill="white")
+            y += f.size * 1.25
     elif a.technique == "label_panah":
-        f = fit_font(d, text, "sans", W * 0.7, int(H * 0.09))
+        f = fit_font(d, text, "sans", W * 0.78, int(H * 0.11))
         lx, ly = W * 0.06, H * 0.78
         outlined(d, (lx, ly), text, f, width=max(2, f.size // 10))
         ax, ay = lx + d.textlength(text, font=f) + 14, ly - 6
