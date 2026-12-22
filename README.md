@@ -5,7 +5,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.x-2D2D2D?style=flat-square&logo=python&logoColor=white)
 ![Pillow](https://img.shields.io/badge/Render-Pillow-2D2D2D?style=flat-square)
-![Database](https://img.shields.io/badge/Database-2.702%20Gambar%20Terlabel-E06D32?style=flat-square)
+![Database](https://img.shields.io/badge/Database-2.824%20Gambar%20Terlabel-E06D32?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Ready%20to%20Use-2D2D2D?style=flat-square)
 ![Version](https://img.shields.io/badge/Version-2.1-E06D32?style=flat-square)
 
@@ -16,7 +16,7 @@
 </div>
 
 > **Premis Skill:**  
-> Panggil skill ini dengan nama **`/meme`**, lalu generate stiker meme Indonesia satu-satu pakai perintah `/[jenis].[tema]` — contoh `/jomok.libur`, `/kampus.wifi`, `/pilihan "nasgor" "mie ayam"`. Databasenya **2.702 gambar terlabel** terbundel di dalam skill, base dipilih sistem **gacha anti-monoton** (acak per kategori, anti-ulang 10 terakhir), teks dirender gaya crop-cropan stiker WA yang burik autentik — bukan rapi ala AI.
+> Panggil skill ini dengan nama **`/meme`**, lalu generate stiker meme Indonesia satu-satu pakai perintah `/[jenis].[tema]` — contoh `/jomok.libur`, `/kampus.wifi`, `/pilihan "nasgor" "mie ayam"`. Databasenya **2.824 gambar terlabel** terbundel di dalam skill, base dipilih sistem **gacha anti-monoton** (acak per kategori, anti-ulang 10 terakhir), teks dirender gaya crop-cropan stiker WA yang burik autentik — bukan rapi ala AI.
 
 ---
 
@@ -46,7 +46,7 @@ Generate **satu-satu**, dan setelah satu stiker jadi agent selalu menanyakan per
 | `/hewan` | Hewan bernama, kucing sarkas | 309 |
 | `/brainrot` | Tung Tung Sahur, Tralalero, Bombardiro | 307 |
 | `/panel` | Meme 2–4 panel beralur cerita | 267 |
-| `/pilihan` | Dua pilihan tolak vs terima | 220 |
+| `/pilihan` | Dua pilihan template universal tolak vs terima | 342 |
 | `/template` | Drake, Patrick, Doge dua pilihan | 212 |
 | `/pantun` + `/bapak` | Pantun ikan hiu, jokes bapak-bapak | 179 |
 | `/anime` | Reaksi anime teks Indonesia | 171 |
@@ -81,7 +81,7 @@ Generate **satu-satu**, dan setelah satu stiker jadi agent selalu menanyakan per
 <summary><b>3. Portable, Database Terbawa</b></summary>
 <br>
 
-- Satu folder berisi semua: `SKILL.md`, `MENU.md`, `INSTALL.md`, `scripts/`, `references/`, `examples/`, dan `database/` 2.702 gambar + `metadata.csv`.
+- Satu folder berisi semua: `SKILL.md`, `MENU.md`, `INSTALL.md`, `scripts/`, `references/`, `examples/`, dan `database/` 2.824 gambar + `metadata.csv`.
 - Copy folder ini ke direktori custom-skills agent mana pun, daftarkan di router, ketik `/meme`.
 - Pertama kali terpasang, agent menunjukkan INSTALL.md + aturan main ke user.
 </details>
@@ -115,7 +115,7 @@ Detail lengkap di [INSTALL.md](INSTALL.md).
 ## Roadmap
 
 - [x] Dataset jomok 454 gambar terlabel + laporan style & teknik crop teks
-- [x] Perluasan 11 kategori, total 2.702 gambar terlabel
+- [x] Perluasan 11 kategori, total 2.824 gambar terlabel
 - [x] Sistem perintah `/[jenis].[tema]` + menu bot + generate satu-satu
 - [x] Gacha anti-monoton + helper `pick_base.py`
 - [x] Portable pack, database terbundel, tes instalasi fresh
@@ -128,7 +128,7 @@ Detail lengkap di [INSTALL.md](INSTALL.md).
 - **Trigger:** `/meme` (menu), `/[jenis].[tema]` (generate)
 - **Render:** Python 3 + Pillow (`scripts/make_sticker.py`)
 - **Gacha:** `scripts/pick_base.py` + state anti-ulang `/tmp/meme_sticker_history.json`
-- **Database:** 2.702 gambar JPEG maks 640px + `metadata.csv` (genre, karakter, gaya teks/desain, fungsi humor, teknik teks, transkrip, catatan humor, sumber)
+- **Database:** 2.824 gambar JPEG maks 640px + `metadata.csv` (genre, karakter, gaya teks/desain, fungsi humor, teknik teks, transkrip, catatan humor, sumber)
 - **Output:** stiker 512px, nama file unik anti-cache
 
 ---

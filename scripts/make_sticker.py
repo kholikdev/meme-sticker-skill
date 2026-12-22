@@ -56,11 +56,12 @@ def main():
     ap.add_argument("--text-top", default="")
     ap.add_argument("--technique", default="impact",
                     choices=["impact", "atas_bawah", "bebas", "crop_kalimat",
-                             "crop_kata", "tempelan_bar", "label_panah"])
+                             "crop_kata", "tempelan_bar", "label_panah", "pilihan"])
     ap.add_argument("--emoji", default="")
     ap.add_argument("--burik", type=int, default=1, choices=[0, 1, 2])
     ap.add_argument("--size", type=int, default=512)
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--layout", choices=["drake","buttons"], default="drake")
     ap.add_argument("--big-word", default="", help="crop_kata: word rendered huge (default: longest)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -157,6 +158,27 @@ def main():
         d.polygon([(ax + 52, ay - 4), (ax + 30, ay + 2), (ax + 48, ay + 22)],
                   fill=(235, 30, 30))
 
+    elif a.technique == "pilihan":
+        # universal gak mau (top) vs mana tahan (bottom), text in right panels
+        def panel_text(t, box):
+            x0,y0,x1,y1=box; words=t.split(); lines=[]; cur=""
+            for wd in words:
+                if cur and len(cur)+1+len(wd)>14: lines.append(cur); cur=wd
+                else: cur=(cur+" "+wd).strip()
+            if cur: lines.append(cur)
+            f=font("sans", int(H*0.085))
+            while f.size>24 and max(d.textlength(l,font=f) for l in lines)>(x1-x0)*0.92:
+                f=font("sans",f.size-2)
+            y=y0+((y1-y0)-f.size*1.2*len(lines))/2
+            for l in lines:
+                d.text((x0+((x1-x0)-d.textlength(l,font=f))/2,y),l,font=f,fill="black")
+                y+=f.size*1.2
+        if a.layout=="buttons":
+            panel_text(a.text_top or "", (W*0.03,H*0.03,W*0.30,H*0.22))
+            panel_text(text, (W*0.28,H*0.03,W*0.52,H*0.22))
+        else:
+            panel_text(a.text_top or "", (W//2,0,W,H//2))
+            panel_text(text, (W//2,H//2,W,H))
     if a.emoji:
         paste_emoji(img, a.emoji, W * 0.80, H * 0.80, int(W * 0.18))
 

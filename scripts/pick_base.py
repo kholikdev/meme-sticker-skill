@@ -12,7 +12,7 @@ MAP = {  # command -> (genre values, kategori include substrings or None, katego
  "brainrot": (["brainrot"], None, []), "hewan": (["hewan"], None, []),
  "moai": (["moai"], None, []), "anime": (["anime_reaction"], None, []),
  "template": (["template_klasik"], None, []), "panel": (["multi_panel"], None, []),
- "pilihan": (["pilihan_dua"], None, []),
+ "pilihan": (["pilihan_dua"], ["universal"], []),
  "wojak": (["wojak_chad"], ["wojak","doomer","soyjak","brainlet","npc","chudjak","tradwife","enjoyer"], []),
  "chad": (["wojak_chad"], ["chad","alpha","sigma"], []),
  "pantun": (["pantun_bapak"], ["pantun","hiu","ikan"], []),

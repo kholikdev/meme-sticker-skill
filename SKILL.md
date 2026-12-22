@@ -1,6 +1,6 @@
 ---
 name: meme_sticker_bot
-description: "Trigger name /meme. Generate meme stickers using /[jenis].[tema] commands or natural-language sticker requests across 14 Indonesian meme genres (jomok, absurd, brainrot, hewan, moai, wojak, chad, anime, template, pantun, bapak, kampus, panel, pilihan) backed by a bundled 2,702-image database. Also displays the bot menu on request. Use whenever a user invokes /jenis.tema, asks for an Indonesian shitpost/reaction/meme sticker, or asks for the sticker bot menu."
+description: "Trigger name /meme. Generate meme stickers using /[jenis].[tema] commands or natural-language sticker requests across 14 Indonesian meme genres (jomok, absurd, brainrot, hewan, moai, wojak, chad, anime, template, pantun, bapak, kampus, panel, pilihan) backed by a bundled 2,824-image database. Also displays the bot menu on request. Use whenever a user invokes /jenis.tema, asks for an Indonesian shitpost/reaction/meme sticker, or asks for the sticker bot menu."
 ---
 
 # Meme Sticker Bot
@@ -8,7 +8,7 @@ description: "Trigger name /meme. Generate meme stickers using /[jenis].[tema] c
 Version: 2.1
 
 Portable skill: everything it needs is inside this folder — `database/`
-(2,702 labeled images + `metadata.csv`), `scripts/`, `references/`,
+(2,824 labeled images + `metadata.csv`), `scripts/`, `references/`,
 `examples/`, `MENU.md`, `INSTALL.md`. Copy the whole folder into any
 agent's custom-skills directory and it works. Database images belong to
 their creators; private style reference only, not commercial redistribution.
