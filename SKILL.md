@@ -120,7 +120,13 @@ python3 scripts/make_sticker.py --image <base path> --text "<punchline>" \
 ## Visual check + retry contract
 
 Open the render before sending: text inside frame, not covering the face,
-readable. Old text peeking at edges + burik = authentic, not defects.
+readable. **Original sticker text must not remain visible** (e.g. an old
+"Silahkan Berbelanja" banner above new text looks broken). Prefer clean
+bases (`teknik_teks=tanpa_teks`, pick_base already prefers them); if the
+base has old text, cover it: `--cover-old` paints over top/bottom text
+strips, or use tempelan_bar/crop techniques that cover it. Old text in
+the middle that cannot be covered = pick a new base. Burik/crop kasar is
+authentic; leftover readable old text is a defect.
 Too clean/HD = fake. On failure: retry 1 tighten text/drop emoji/change
 technique; retry 2 new base via pick_base (failed base auto-excluded).
 Stop after 2 retries, send best readable render with a short note.

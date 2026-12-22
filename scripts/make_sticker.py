@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--burik", type=int, default=1, choices=[0, 1, 2])
     ap.add_argument("--size", type=int, default=512)
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--cover-old", action="store_true", help="cover original sticker text strips top/bottom")
     ap.add_argument("--layout", choices=["drake","buttons"], default="drake")
     ap.add_argument("--big-word", default="", help="crop_kata: word rendered huge (default: longest)")
     ap.add_argument("--out", required=True)
@@ -76,6 +77,12 @@ def main():
     W, H = img.size
     d = ImageDraw.Draw(img)
     text = a.text if a.technique == "bebas" else a.text.upper()
+    if a.cover_old:
+        # paint over original text strips (top banner + bottom caption area)
+        from PIL import ImageDraw as _ID
+        _d=_ID.Draw(img)
+        _d.rectangle([0,0,W,int(H*0.185)],fill=img.getpixel((2,2)))
+        _d.rectangle([0,int(H*0.86),W,H],fill="black")
 
     if a.technique in ("impact", "atas_bawah"):
         f = fit_font(d, text, "condensed", W * 0.94, int(H * 0.16))

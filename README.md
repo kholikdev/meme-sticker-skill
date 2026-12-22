@@ -119,6 +119,7 @@ Detail lengkap di [INSTALL.md](INSTALL.md).
 - [x] Sistem perintah `/[jenis].[tema]` + menu bot + generate satu-satu
 - [x] Gacha anti-monoton + helper `pick_base.py`
 - [x] Portable pack, database terbundel, tes instalasi fresh
+- [x] v2.2.1a: teks asli stiker wajib tertutup/terhapus, base bersih diprioritaskan
 - [x] v2.1: teks custom pakai kurung, teks timpaan lebih besar (wrap 2 baris), agent nanya konteks bukan nolak
 
 ---

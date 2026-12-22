@@ -42,6 +42,8 @@ def main():
         except Exception: hist = []
     banned = set(hist[-10:]) | {x for x in a.exclude.split(",") if x}
     pool = [r for r in rows if r["filename"] not in banned] or rows
+    clean=[r for r in pool if r['teknik_teks']=='tanpa_teks' or not r['teks_terbaca']]
+    if len(clean)>=5: pool=clean
     rng = random.Random(a.seed)
     r = rng.choice(pool)
     hist = (hist + [r["filename"]])[-10:]
