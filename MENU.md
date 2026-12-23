@@ -45,3 +45,5 @@ Boleh juga request pakai bahasa biasa tanpa `/`, atau minta `pack` maksimal 5 st
 
 Teks sendiri pakai kurung: `/jomok.(udah malam saatnya pesta muwani)` — kata di dalam kurung dipakai persis jadi teks stiker.
 Kalau agent nggak paham konteks deskripsi kamu, dia bakal nanya penjelasannya, bukan nolak.
+
+Ref pakaian: kirim foto pakaian/almet bareng perintah, contoh `/jomok.(aku its kamu apa?😎) tambahan ada ref almet kampus itsnu` + foto orang pakai almetnya. Yang diambil cuma pakaiannya, figurnya tetap stiker jomok.

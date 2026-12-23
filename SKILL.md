@@ -110,6 +110,10 @@ lower rule conflicts with one of these, the priority rule wins:
    dividers are straight and continuous left-to-right/top-to-bottom
    in the visual check; misaligned center lines = fix before sending,
    script-compositing the grid if AI generation offsets it.
+   WhatsApp delivery note (tested 2026-12-23): attachments sent from
+   here arrive as images, not native WA stickers, even as 512x512
+   webp. Do not claim native sticker delivery; offer the 512 webp
+   file so Kholik can add it via WA's create-sticker from image.
 
 ## Trigger name: /meme (locked by Kholik)
 
@@ -308,3 +312,17 @@ already in the database (Ricardo Milos etc.) and self-jokes
 (`/jomok.aku.informatika`) are fine; targeting/harassing real people or
 using private photos outside the database is not. Absurdity targets lore
 figures/situations, never real people/groups.
+
+## Clothing reference (ref pakaian)
+
+User can attach a photo as clothing/outfit reference with any command:
+`/jomok.(aku its kamu apa?😎) tambahan ada ref almet kampus itsnu`
+plus a photo of someone wearing the almet (jas almamater) / uniform /
+any outfit. Take ONLY the clothing from the reference photo (almet color,
+logo, style, accessories) and put it on the jomok/meme figure from the
+database — keep the meme figure, pose, and sticker style; do not copy the
+reference person's face/body/identity. Works for any outfit: almet kampus,
+seragam, jersey, hoodie, jas, kostum. If the clothing is unclear in the
+photo, ask which part to take instead of refusing. Use image editing with
+the base sticker + reference photo, then render text as usual, cover old
+text, visual check that outfit matches ref and figure stays the meme figure.
