@@ -7,11 +7,11 @@
 ![Pillow](https://img.shields.io/badge/Render-Pillow-2D2D2D?style=flat-square)
 ![Database](https://img.shields.io/badge/Database-2.824%20Gambar%20Terlabel-E06D32?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Ready%20to%20Use-2D2D2D?style=flat-square)
-![Version](https://img.shields.io/badge/Version-2.1-E06D32?style=flat-square)
+![Version](https://img.shields.io/badge/Version-2.2.2-E06D32?style=flat-square)
 
 ---
 
-<img width="100%" alt="Preview Meme Sticker Bot - Contoh Stiker Hasil Generate" src="Docs/screenshots/preview_stiker.jpg" />
+<img width="100%" alt="Preview Meme Sticker Bot - Contoh Stiker Hasil Generate" src="Docs/screenshots/preview_stiker_v3.jpg" />
 
 </div>
 
