@@ -5,7 +5,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.x-2D2D2D?style=flat-square&logo=python&logoColor=white)
 ![Pillow](https://img.shields.io/badge/Render-Pillow-2D2D2D?style=flat-square)
-![Database](https://img.shields.io/badge/Database-2.824%20Gambar%20Terlabel-E06D32?style=flat-square)
+![Database](https://img.shields.io/badge/Database-2.832%20Gambar%20Terlabel-E06D32?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Ready%20to%20Use-2D2D2D?style=flat-square)
 ![Version](https://img.shields.io/badge/Version-2.2.2b-E06D32?style=flat-square)
 
@@ -16,7 +16,7 @@
 </div>
 
 > **Premis Skill:**  
-> Panggil skill ini dengan nama **`/meme`**, lalu generate stiker meme Indonesia satu-satu pakai perintah `/[jenis].[deskripsi]` — contoh `/jomok.libur`, `/kampus.wifi`, `/pilihan "nasgor" "mie ayam"`. Bagian deskripsi di belakang titik bebas dan leluasa — boleh situasi, ekspresi, atau kalimat pendek, bukan cuma satu kata, contoh `/jomok.dompet kosong tapi tetap senyum`. Databasenya **2.824 gambar terlabel** terbundel di dalam skill, base dipilih sistem **gacha anti-monoton** (acak per kategori, anti-ulang 10 terakhir), teks dirender gaya crop-cropan stiker WA yang burik autentik — bukan rapi ala AI.
+> Panggil skill ini dengan nama **`/meme`**, lalu generate stiker meme Indonesia satu-satu pakai perintah `/[jenis].[deskripsi]` — contoh `/jomok.libur`, `/kampus.wifi`, `/pilihan "nasgor" "mie ayam"`. Bagian deskripsi di belakang titik bebas dan leluasa — boleh situasi, ekspresi, atau kalimat pendek, bukan cuma satu kata, contoh `/jomok.dompet kosong tapi tetap senyum`. Databasenya **2.832 gambar terlabel** terbundel di dalam skill, base dipilih sistem **gacha anti-monoton** (acak per kategori, anti-ulang 10 terakhir), teks dirender gaya crop-cropan stiker WA yang burik autentik — bukan rapi ala AI.
 
 ---
 
@@ -120,6 +120,7 @@ Detail lengkap di [INSTALL.md](INSTALL.md).
 - [x] Sistem perintah `/[jenis].[deskripsi]` + menu bot + generate satu-satu
 - [x] Gacha anti-monoton + helper `pick_base.py`
 - [x] Portable pack, database terbundel, tes instalasi fresh
+- [x] Training 23 Des 2026: panel wajib alur/punchline nyambung + premis logika umum, tiru style database, tanpa teks konteks, bukan poster bersih, garis panel sejajar, hasil ACC disimpan ke database (8 contoh ACC, total 2.832 gambar)
 - [x] v2.2.2b: aturan prioritas anti teks nimpa — generate ulang AI ganti teks, teks jomok lurus jangan melengkung, perintah jadi `/[jenis].[deskripsi]` biar belakang titik lebih leluasa
 - [x] v2.2.1a: teks asli stiker wajib tertutup/terhapus, base bersih diprioritaskan
 - [x] v2.1: teks custom pakai kurung, teks timpaan lebih besar (wrap 2 baris), agent nanya konteks bukan nolak

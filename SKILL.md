@@ -1,6 +1,6 @@
 ---
 name: meme_sticker_bot
-description: "Trigger name /meme. Generate meme stickers using /[jenis].[deskripsi] commands or natural-language sticker requests across 14 Indonesian meme genres (jomok, absurd, brainrot, hewan, moai, wojak, chad, anime, template, pantun, bapak, kampus, panel, pilihan) backed by a bundled 2,824-image database. Also displays the bot menu on request. Use whenever a user invokes /jenis.deskripsi, asks for an Indonesian shitpost/reaction/meme sticker, or asks for the sticker bot menu."
+description: "Trigger name /meme. Generate meme stickers using /[jenis].[deskripsi] commands or natural-language sticker requests across 14 Indonesian meme genres (jomok, absurd, brainrot, hewan, moai, wojak, chad, anime, template, pantun, bapak, kampus, panel, pilihan) backed by a bundled 2,832-image database. Also displays the bot menu on request. Use whenever a user invokes /jenis.deskripsi, asks for an Indonesian shitpost/reaction/meme sticker, or asks for the sticker bot menu."
 ---
 
 # Meme Sticker Bot
@@ -8,7 +8,7 @@ description: "Trigger name /meme. Generate meme stickers using /[jenis].[deskrip
 Version: 2.2.2b
 
 Portable skill: everything it needs is inside this folder — `database/`
-(2,824 labeled images + `metadata.csv`), `scripts/`, `references/`,
+(2,832 labeled images + `metadata.csv`), `scripts/`, `references/`,
 `examples/`, `MENU.md`, `INSTALL.md`. Copy the whole folder into any
 agent's custom-skills directory and it works. Database images belong to
 their creators; private style reference only, not commercial redistribution.
@@ -17,6 +17,16 @@ their creators; private style reference only, not commercial redistribution.
 
 These outrank render convenience, technique rotation, and speed. If a
 lower rule conflicts with one of these, the priority rule wins:
+
+0. **Always learn from revisions (Kholik, 2026-12-23).** Kholik is
+   actively training this skill. Every correction, revision, or taste
+   call he makes (what landed, what was "gak mudeng", text geometry,
+   storyline clarity, wording) must be learned in the same turn: update
+   this SKILL.md (priority rules first), MENU.md/README if the guide
+   changes, and sync the GitHub folder copy when his PC is online.
+   Never make him repeat a correction; prove the lesson on the next
+   sticker. A praised result is also data — note what made it land
+   (simple setup → punchline, familiar template, clear escalation).
 
 1. **No leftover old text, no double overlay.** If the base already has
    text where the punchline belongs, or old+new text would overlap or
@@ -38,6 +48,68 @@ lower rule conflicts with one of these, the priority rule wins:
    coverable old text use script render; AI regeneration is reserved
    for the overlapping/incoherent cases in rule 1. No image-edit tool
    available = say so and pick a clean base, never a broken overlay.
+6. **Panel storyline must land (Kholik, 2026-12-23).** For `/panel`,
+   before sending, read the panels in order and check: is there an
+   actual joke/punchline, and does each panel connect to the next
+   (setup → escalation → punchline)? If the base's story jumps or the
+   punchline does not follow, do not just swap captions and ship it —
+   either pick another base whose panels fit the deskripsi, or
+   AI-generate/edit the continuation (rewrite dialogue/captions across
+   all panels, or regenerate the final panel) so the story connects
+   and the last panel pays off the first. A panel meme the user has to
+   ask "ini maksudnya apa" about is a failed render. Check the premise
+   against common knowledge/lore mechanics too (Kholik, 2026-12-23):
+   e.g. babi ngepet is not "searched for" — one person guards the
+   candle (jaga lilin, must not go out) while the partner turns into a
+   pig and roams; the punchline comes from that setup (candle dies,
+   guard falls asleep, pig comes back). Think through how the thing
+   actually works in people's heads before writing the story. It must
+   still LOOK like a meme (Kholik, 2026-12-23): a polished AI comic
+   illustration generated from scratch is "bukan meme" even if the
+   story is right. Prefer a familiar database panel template and
+   AI text-swap/continuation that preserves its burik, rough meme
+   look; full AI generation only as last resort and then forced
+   low-res burik meme style, never clean storybook art. Rotate bases
+   aggressively (Kholik, 2026-12-23): the database has thousands of
+   images, so do not reuse the same template (stickman, angry man,
+   etc.) back-to-back in a session unless he asks for that template;
+   pick a fresh random base each command and only fall back to a
+   known template if random picks keep failing the storyline check.
+   Style imitation over exact copy (Kholik, 2026-12-23): a base does
+   not have to be matched exactly. Imitate its style and adapt it to
+   the deskripsi — for a real-person base keep the same person/face
+   but change pose, movement, and scene to fit the story; for a
+   cartoon/anime base the characters may be replaced (e.g. become
+   emak-emak and a kurir) as long as the art style, colors, linework,
+   and panel feel stay the same, with scenes/poses following the
+   storyline. This is preferred over forcing mismatched template
+   characters into a story they do not fit. This applies to ALL
+   genres (jomok, absurd, brainrot, hewan, moai, wojak, chad, anime,
+   template, pantun, bapak, kampus, panel, pilihan), and always
+   anchored to the database: every sticker starts from a database
+   base as its style/character reference — never free-generate a
+   sticker with no database anchor. Save praised results into the
+   database (Kholik, 2026-12-23): when he praises/ACCs a sticker
+   ("mantap", "paling mantap", thumbs up), copy it into the matching
+   `database/<genre>/` folder as `<genre>_acc_NNN.jpg`, append a
+   `metadata.csv` row noting why it landed, and bump the database
+   count in this skill — praised outputs become gold examples future
+   stickers learn from. No context/explainer text
+   (Kholik, 2026-12-23): never add a caption that explains the joke
+   or its context (e.g. "joke Sunda: nu penting dapur ngebul") —
+   that makes it stop being a meme. Only in-meme text is allowed:
+   dialogue, choice labels, and the punchline itself. If the joke
+   needs a context caption to land, fix the joke, not the caption.
+   Clean graphic posters are not memes either (Kholik, 2026-12-23):
+   a tidy THIS-OR-THAT infographic with icons and bold labels is
+   "bukan meme" even when anchored to the database. Pilihan (and
+   every genre) needs a meme template with a character, reaction,
+   or punchline — dilemma face, buttons, drake, sweating choice —
+   in burik meme style, not a clean poster layout. Panel grid lines
+   must align across the whole image (Kholik, 2026-12-23): check
+   dividers are straight and continuous left-to-right/top-to-bottom
+   in the visual check; misaligned center lines = fix before sending,
+   script-compositing the grid if AI generation offsets it.
 
 ## Trigger name: /meme (locked by Kholik)
 
