@@ -1,6 +1,6 @@
 ---
 name: meme_sticker_bot
-description: "Trigger name /meme. Generate meme stickers using /[jenis].[deskripsi] commands or natural-language sticker requests across 14 Indonesian meme genres (jomok, absurd, brainrot, hewan, moai, wojak, chad, anime, template, pantun, bapak, kampus, panel, pilihan) backed by a bundled 2,832-image database. Also displays the bot menu on request. Use whenever a user invokes /jenis.deskripsi, asks for an Indonesian shitpost/reaction/meme sticker, or asks for the sticker bot menu."
+description: "Trigger name /meme. Generate meme stickers using /[jenis].[deskripsi] commands or natural-language sticker requests across 14 Indonesian meme genres (jomok, absurd, brainrot, hewan, moai, wojak, chad, anime, template, pantun, bapak, kampus, panel, pilihan) backed by a bundled 2,834-image database. Also displays the bot menu on request. Use whenever a user invokes /jenis.deskripsi, asks for an Indonesian shitpost/reaction/meme sticker, or asks for the sticker bot menu."
 ---
 
 # Meme Sticker Bot
@@ -8,7 +8,7 @@ description: "Trigger name /meme. Generate meme stickers using /[jenis].[deskrip
 Version: 2.2.2b
 
 Portable skill: everything it needs is inside this folder — `database/`
-(2,832 labeled images + `metadata.csv`), `scripts/`, `references/`,
+(2,834 labeled images + `metadata.csv`), `scripts/`, `references/`,
 `examples/`, `MENU.md`, `INSTALL.md`. Copy the whole folder into any
 agent's custom-skills directory and it works. Database images belong to
 their creators; private style reference only, not commercial redistribution.
@@ -114,6 +114,19 @@ lower rule conflicts with one of these, the priority rule wins:
    here arrive as images, not native WA stickers, even as 512x512
    webp. Do not claim native sticker delivery; offer the 512 webp
    file so Kholik can add it via WA's create-sticker from image.
+
+   Face-swap proportions (Kholik, 2026-12-24, contoh bagus
+   `database/jomok/jomok_acc_001.jpg` AKU MAPALA): when swapping a
+   ref face / clothing / hat onto a jomok base, check proportions in
+   the visual check — head proportional to body (not oversized), head
+   width natural (not weirdly wide), neck slim not too wide, clean
+   jaw-to-neck transition under the ears (no neck-like bulge under
+   the ear making it look janggal), eyes looking at camera unless
+   asked otherwise, hat/accessory size just right (kegedean and
+   kekecilan both wrong, adjust dikit aja), face likeness from jaw
+   and facial structure of the ref. Iterate one fix at a time per
+   his/friend's feedback; if an edit barely changes anything, say so
+   honestly and retry stronger.
 
 ## Trigger name: /meme (locked by Kholik)
 
